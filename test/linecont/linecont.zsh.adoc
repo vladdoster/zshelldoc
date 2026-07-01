@@ -1,0 +1,39 @@
+
+NAME
+
+linecont.zsh - a shell script
+
+Documentation automatically generated with `zshelldoc'
+
+== FUNCTIONS
+ plain
+ spread
+
+=== DETAILS
+
+==== Script Body
+
+Has 1 line(s). No functions are called (may set up e.g. a hook, a Zle widget bound to a key, etc.).
+
+==== plain
+
+____
+ # Plainly defined function.
+
+____
+
+Has 1 line(s). Doesn't call other functions.
+
+Called by:
+
+ spread
+
+==== spread
+
+Has 2 line(s). Calls functions:
+
+ spread
+ `-- plain
+
+Not called by script or any function (may be e.g. a hook, a Zle widget, etc.).
+

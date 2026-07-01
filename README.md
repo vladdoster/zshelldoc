@@ -61,38 +61,32 @@ Change the default brace block-delimeters with --blocka, --blockb. Block body sh
 
 ## Install
 
-Clone and issue `make && make install`. Default install path-prefix is `/usr/local`, you can change it by setting
-`PREFIX` variable in `make` invocation:
+Clone the repository and run `make && make install`. The default install prefix is `/usr/local`;
+override it (or the individual directories) on the `make` command line:
 
 ```sh
-make install PREFIX=~/opt/local
-install -c -d ~/opt/local/share/zshelldoc
-install -c -d ~/opt/local/share/doc/zshelldoc
-cp build/zsd build/zsd-transform build/zsd-detect build/zsd-to-adoc ~/opt/local/bin
-cp README.md NEWS LICENSE ~/opt/local/share/doc/zshelldoc
-cp zsd.config ~/opt/local/share/zshelldoc
+make
+make install prefix=~/opt/local
 ```
 
+`make install` copies the four built programs (`zsd`, `zsd-transform`, `zsd-detect`, `zsd-to-adoc`)
+into `$(bindir)` (default `$(prefix)/bin`) and `zsd.config` into `$(datadir)/zshelldoc` (default
+`$(prefix)/share/zshelldoc`).
+
 ```sh
-tree ~/opt
-/Users/sgniazdowski/opt
-└── local
+tree ~/opt/local
+~/opt/local
 ├── bin
 │   ├── zsd
 │   ├── zsd-detect
 │   ├── zsd-to-adoc
 │   └── zsd-transform
 └── share
-├── doc
-│   └── zshelldoc
-│   ├── LICENSE
-│   ├── NEWS
-│   └── README.md
-└── zshelldoc
-└── zsd.config
+    └── zshelldoc
+        └── zsd.config
 ```
 
-Other available `make` variables are: `INSTALL` (to customize install command), `BIN_DIR`, `SHARE_DIR`, and `DOC_DIR`.
+The overridable `make` variables are `prefix`, `bindir`, and `datadir`.
 
 ## Examples
 

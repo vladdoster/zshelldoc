@@ -24,7 +24,7 @@ zsd-run-tree-convert () {
         tree --charset="utf-8" -n -a -- "$1" 2>&1 | convert-tree
     else
         {
-            print "$fg[red]No \`tree' program, it is required$reset_color"
+            zsd::error "No \`tree' program, it is required"
             print "Download from: http://mama.indstate.edu/users/ice/tree/"
             print "It is also available probably in all distributions and Homebrew, as package \`tree'"
             exit 1

@@ -1,15 +1,11 @@
-= nested.zsh(1)
 
 NAME
 
 nested.zsh - a shell script
 
-SYNOPSIS
-
 Documentation automatically generated with `zshelldoc'
 
 == FUNCTIONS
-
  dummy
  test1
  test2
@@ -27,7 +23,6 @@ Has 6 line(s). No functions are called (may set up e.g. a hook, a Zle widget bou
 ==== dummy
 
 ____
-
  # Dummy function
 
 ____
@@ -41,7 +36,6 @@ Called by:
 ==== test1
 
 ____
-
  # Test1 function
 
 ____
@@ -63,7 +57,6 @@ Not called by script or any function (may be e.g. a hook, a Zle widget, etc.).
 ==== test2
 
 ____
-
  # Test2 function
 
 ____
@@ -84,7 +77,6 @@ Called by:
 ==== test3
 
 ____
-
  # Test3 function
 
 ____
@@ -104,7 +96,6 @@ Called by:
 ==== test4
 
 ____
-
  # Test4 function
 
 ____
@@ -123,7 +114,6 @@ Called by:
 ==== test5
 
 ____
-
  # Test5 function
 
 ____
@@ -141,7 +131,6 @@ Called by:
 ==== test6
 
 ____
-
  # Test6 function
 
 ____

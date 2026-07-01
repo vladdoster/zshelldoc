@@ -18,7 +18,7 @@ for line in "${lines[@]}"; do
     elif [[ "$line" = [[:space:]]# ]]; then
         :
     else
-        print -P -u 2 -- "%F{red}Error: Pattern didn't match %f"
+        zsd::error "Pattern didn't match"
     fi
 done
 

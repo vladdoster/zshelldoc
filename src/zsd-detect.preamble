@@ -1,35 +1,29 @@
 emulate -L zsh
 setopt extended_glob no_octal_zeroes no_short_loops null_glob typeset_silent warn_create_global
 
+local MATCH REPLY
 integer MBEGIN MEND
-integer ZSD_PB_SELECTED_WORD
-
-local -A colors
-
-local -a ZSD_PB_WORDS ZSD_PB_SPACES ZSD_PB_WORDS_BEGINNINGS
 local -a match mbegin mend reply
 
-local MATCH REPLY
+local -a ZSD_PB_WORDS ZSD_PB_SPACES ZSD_PB_WORDS_BEGINNINGS
+integer ZSD_PB_SELECTED_WORD
 local ZSD_PB_LEFT ZSD_PB_RIGHT
 
-autoload -Uz colors && colors 2> /dev/null
-
-zsd::detect-usage(){
+zsd::detect-usage() {
     print "ZSD INTERNAL SCRIPT"
-    print "$fg[green]Usage:$reset_color zsd-detect [-h/--help] [-v/--verbose] [-q/--quiet] [-n/--noansi] [--cignore <pattern>] $fg_bold[magenta]{file}$reset_color"
-    print "The $fg_bold[magenta]file$reset_color will be processed to gather function comments and call trees."
+    print -P -- "${c_green}Usage:${c_rst} zsd-detect [-h/--help] [-v/--verbose] [-q/--quiet] [-n/--noansi] [--cignore <pattern>] ${c_bold}${c_magenta}{file}${c_rst}${c_brst}"
+    print -P -- "The ${c_bold}${c_magenta}file${c_rst}${c_brst} will be processed to gather function comments and call trees."
     print "Data extracted by \`zsd-transform' is needed. Supported are Bash and Zsh scripts."
     print
-    print "$fg[green]Options:$reset_color"
-    print -- "$fg[magenta]-h/--help$reset_color      Usage information"
-    print -- "$fg[magenta]-v/--verbose$reset_color   More verbose operation-status output"
-    print -- "$fg[magenta]-q/--quiet$reset_color     No status messages"
-    print -- "$fg[magenta]-n/--noansi$reset_color    No colors in terminal output"
-    print -- "$fg[magenta]--cignore$reset_color      Specify which comment lines should be ignored"
+    print -P -- "${c_green}Options:${c_rst}"
+    print -P -- "${c_magenta}-h/--help${c_rst}      Usage information"
+    print -P -- "${c_magenta}-v/--verbose${c_rst}   More verbose operation-status output"
+    print -P -- "${c_magenta}-q/--quiet${c_rst}     No status messages"
+    print -P -- "${c_magenta}-n/--noansi${c_rst}    No colours in terminal output"
     print
     print -- "Example --cignore options:"
-    print -- "--cignore '\\#*FUNCTION:*{{{*'                 - ignore comments like: $fg[green]# FUNCTION: usage {{{$reset_color"
-    print -- "--cignore '(\\#*FUNCTION:*{{{*|\\#*FUN:*{{{*)'   - also ignore comments like: $fg[green]# FUN: usage {{{$reset_color"
+    print -P -- "--cignore '\\#*FUNCTION:*{{{*'                 - ignore comments like: ${c_green}# FUNCTION: usage {{{${c_rst}"
+    print -P -- "--cignore '(\\#*FUNCTION:*{{{*|\\#*FUN:*{{{*)'   - also ignore comments like: ${c_green}# FUN: usage {{{${c_rst}"
 }
 
 process_node () {

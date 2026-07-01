@@ -9,8 +9,24 @@ local -a ZSD_PB_WORDS ZSD_PB_SPACES ZSD_PB_WORDS_BEGINNINGS
 integer ZSD_PB_SELECTED_WORD
 local ZSD_PB_LEFT ZSD_PB_RIGHT
 
-local -A colors
-autoload colors
-colors 2>/dev/null
+zsd::to-adoc-usage() {
+    cat >&2 <<EOF
+zsd-to-adoc [options] file
+Render the meta-data gathered by zsd-transform and zsd-detect into an AsciiDoc
+document. Supported are Bash and Zsh script files.
+
+Options:
+    -h, --help          Output this help text and exit
+    -v, --verbose       More verbose operation-status output
+    -q, --quiet         No status messages
+    -r, --really-quiet  No status messages at all
+    -n, --noansi        No colours in terminal output
+        --synopsis      Text to be used in the SYNOPSIS section
+        --blocka        String used as block-begin, default: {{{
+        --blockb        String used as block-end, default: }}}
+        --scomm         Strip comment char # from function comments
+        --bash          Output tailored to Bash specifics (instead of Zsh)
+EOF
+}
 
 # vim: set expandtab filetype=zsh shiftwidth=4 softtabstop=4 tabstop=4:

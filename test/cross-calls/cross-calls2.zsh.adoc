@@ -1,15 +1,11 @@
-= cross-calls2.zsh(1)
 
 NAME
 
 cross-calls2.zsh - a shell script
 
-SYNOPSIS
-
 Documentation automatically generated with `zshelldoc'
 
 == FUNCTIONS
-
  myfun1
  myfun3
 

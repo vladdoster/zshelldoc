@@ -4,8 +4,8 @@
 
 local OPT_HELP OPT_VERBOSE OPT_QUIET OPT_RQUIET OPT_NOANSI OPT_CIGNORE OPT_FPATH OPT_SYNOPSIS OPT_BLOCKA OPT_BLOCKB OPT_SCOMM OPT_BASH
 local -A opthash
-zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi -cignore: f: -fpath: -synopsis: -blocka: -blockb: -scomm -bash || {
-    print "$fg[red]Error: Improper options given, see help (-h/--help)$reset_color"
+zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noansi -version -cignore: f: -fpath: -synopsis: -blocka: -blockb: -scomm -bash || {
+    zsd::error "Improper options given, see help (-h/--help)"
     return 1
 }
 (( ${+opthash[-h]} + ${+opthash[--help]} )) && OPT_HELP=-h
@@ -24,14 +24,10 @@ zparseopts -E -D -A opthash h -help v -verbose q -quiet r -really-quiet n -noans
 (( ${+opthash[--blockb]} )) && OPT_BLOCKB=${opthash[--blockb]}
 (( ${+opthash[--scomm]} )) && OPT_SCOMM=--scomm
 (( ${+opthash[--bash]} )) && OPT_BASH=--bash
-[[ -n $OPT_NOANSI ]] && {
-    colors=()
-    fg=()
-    bg=()
-    fg_bold=()
-    bg_bold=()
-    reset_color=""
-}
+local ZSD_NOANSI=$OPT_NOANSI
+zsd::init-colors
+
+(( ${+opthash[--version]} )) && { print -r -- "zsd ${ZSD_VERSION:-unknown}"; return 0 }
 
 local ZERO=${(%):-%N}
 
@@ -52,7 +48,7 @@ if [[ -n $OPT_HELP ]]; then
 fi
 
 if [[ $# -le 0 || $* = [[:space:]]## ]]; then
-    print -P -- "%F{red}Error:%f Argument needed, see help (-h/--help)"
+    zsd::error "Argument needed, see help (-h/--help)"
     return 1
 fi
 
@@ -61,73 +57,42 @@ if [[ -n $OPT_FPATH ]]; then
 fi
 
 [[ -n $OPT_VERBOSE ]] && {
-    print -P -- "%F{blue}==>%f Using Zsh binary %F{green}${zsh_control_bin}%f"
+    zsd::info "Using Zsh binary ${c_green}${zsh_control_bin}${c_rst}"
     local -a storage
     storage=(zsdoc/data/functions/**/*(N))
-    print -P -- "%F{blue}==>%f Found %F{green}${#storage}%f functions"
+    zsd::info "Found ${c_green}${#storage}${c_rst} functions"
     storage=(zsdoc/data/functions/*(N))
-    print -P -- "%F{blue}==>%f Found %F{green}${#storage}%f scripts"
-    print -lP -- "" "%F{cyan}==>%f zshelldoc 1st pass - extract function and script data"
+    zsd::info "Found ${c_green}${#storage}${c_rst} scripts"
+    zsd::pass "zshelldoc 1st pass - extract function and script data"
 }
 
 local fname
 integer ret=0 count=0
 for fname; do
     (( count ++ ))
-    [[ -z $fname ]] && {
-        [[ -z $OPT_QUIET || -n $OPT_VERBOSE ]] && print -- "%F{yellow}Warning: File $fname is empty, skipping %f"
-        ret=1
-        continue
-    }
-    if [[ ! -f $fname ]]; then
-        [[ -z $OPT_QUIET || -n $OPT_VERBOSE ]] && print -- "%F{yellow}Warning: File $fname not found, skipping %f"
-        ret=1
-        continue
-    fi
-    if [[ ! -r $fname ]]; then
-        [[ -z $OPT_QUIET || -n $OPT_VERBOSE ]] && print -- "%F{yellow}Warning: File $fname unreadable, skipping %f"
-        ret=1
-        continue
-    fi
+    [[ -z $fname ]] && { zsd::warn "File $fname is empty, skipping"; ret=1; continue }
+    zsd::validate-file $fname || { ret=1; continue }
     $zsh_control_bin $TRANSFORM $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $fname
 done
 [[ -n $OPT_VERBOSE ]] && {
-    print -lP -- "" "%F{cyan}==>%f zshelldoc 2nd pass - extract call-trees and comments"
+    zsd::pass "zshelldoc 2nd pass - extract call-trees and comments"
     local -a storage
     storage=(zsdoc/data/functions/**/*(N))
-    print -P -- "%F{blue}==>%f Processed %F{green}${#storage}%f functions"
+    zsd::info "Processed ${c_green}${#storage}${c_rst} functions"
     storage=(zsdoc/data/functions/*(N))
-    print -P -- "%F{blue}==>%f Processed %F{green}${#storage}%f scripts"
+    zsd::info "Processed ${c_green}${#storage}${c_rst} scripts"
 }
 for fname; do
-    [[ -z $fname ]] && continue
-    if [[ ! -f $fname ]]; then
-        ret=1
-        continue
-    fi
-    if [[ ! -r $fname ]]; then
-        ret=1
-        continue
-    fi
+    [[ -f $fname && -r $fname ]] || { ret=1; continue }
     local cignore="" ciarg=""
     [[ -n $OPT_CIGNORE ]] && {
         cignore=--cignore ciarg=$OPT_CIGNORE
     }
     /usr/bin/env $zsh_control_bin $DETECT $OPT_VERBOSE $OPT_QUIET $OPT_RQUIET $OPT_NOANSI $cignore $ciarg $fname
 done
-[[ -n $OPT_VERBOSE ]] && {
-    print -lP -- "" "%F{cyan}==>%f zshelldoc 3rd pass - generate asciidoc files"
-}
+[[ -n $OPT_VERBOSE ]] && zsd::pass "zshelldoc 3rd pass - generate asciidoc files"
 for fname; do
-    [[ -z $fname ]] && continue
-    if [[ ! -f $fname ]]; then
-        ret=1
-        continue
-    fi
-    if [[ ! -r $fname ]]; then
-        ret=1
-        continue
-    fi
+    [[ -f $fname && -r $fname ]] || { ret=1; continue }
     local baarg="" bbarg="" blocka="" blockb="" syarg="" synopsis=""
     [[ -n $OPT_SYNOPSIS ]] && {
         synopsis=--synopsis

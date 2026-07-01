@@ -22,7 +22,7 @@ ZSD_DIR="${ZERO%/*}"
   fi
 
   [ "x$ZSD_CONFIG" != "x" ] && {
-    [ "$1" != -q ] && [ "$2" != -q ] && [ "$3" != -q ] && [ "$1" != -r ] && [ "$2" != -r ] && [ "$3" != -r ] && echo "Reading configuration from: $ZSD_CONFIG"
+    [ "$1" != -q ] && [ "$2" != -q ] && [ "$3" != -q ] && [ "$1" != -r ] && [ "$2" != -r ] && [ "$3" != -r ] && [ "$1" != --version ] && echo "Reading configuration from: $ZSD_CONFIG"
     export ZSD_CONFIG
     [ -f "$ZSD_CONFIG" ] && . "$ZSD_CONFIG"
   }
@@ -41,10 +41,6 @@ if [ -z $ZSH_VERSION ]; then
 fi
 
 
-local -A colors fg bg fg_bold bg_bold
-autoload colors
-colors
-
 (( !${+commands[tree]} )) && {
     print -Pr -- "%F{red}Error:%f tree command required to run zshelldoc. Please install it."
     return 1
@@ -62,6 +58,7 @@ zsd::usage () {
         '  -n, --noansi     No colors in terminal output'
         '  -q, --quiet      No status messages'
         '  -v, --verbose    More verbose operation-status output'
+        '      --version    Print version and exit'
         '      --bash       Output slightly tailored to Bash specifics (instead of Zsh specifics)'
         '      --blocka     String used as block-begin, default: {{{'
         '      --blockb     String used as block-end, default: }}}'
