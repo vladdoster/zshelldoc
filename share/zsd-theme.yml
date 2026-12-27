@@ -1,0 +1,92 @@
+# Asciidoctor PDF theme for zshelldoc reference pages.
+# use: asciidoctor-pdf -d book -a pdf-themesdir=<dir of this file> -a pdf-theme=zsd ...
+extends: default-sans
+font:
+  catalog:
+    merge: true
+    # M+ 1mn (the monospace font) has no U+221E; the fallback supplies it, and a declared
+    # fallback is also what makes `asciidoctor-pdf -v` warn about a glyph no font has
+    M+ 1p Fallback: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+    Noto Emoji: GEM_FONTS_DIR/notoemoji-subset.ttf
+  fallbacks: [M+ 1p Fallback, M+ 1mn, Noto Emoji]
+# zsd builds the doctype book, which knows the file of a page; its title heads the contents
+title-page: false
+running-content:
+  start-at: toc
+page:
+  numbering:
+    start-at: toc
+  size: A4
+  # margins and font size keep the longest entry on one page
+  margin: [12mm, 12mm, 14mm, 12mm]
+base:
+  font-size: 9
+  # multiplies the line height built into the font (1.36 for Noto Sans): a line takes 12.9pt
+  line-height: 1.05
+  text-align: left
+  font-color: 222222
+link:
+  font-color: 1A5FB4
+codespan:
+  # no colour of its own: a function name inside a link takes the link colour
+  font-color: ~
+  font-size: 0.95em
+heading:
+  # keeps a heading on the page of the unbreakable block that follows it
+  min-height-after: auto
+  font-color: 111111
+  h1-font-size: 20
+  h2-font-size: 15
+  h3-font-size: 11.5
+  h4-font-size: 10
+  margin-top: 6
+  margin-bottom: 2
+prose:
+  margin-bottom: 2
+block:
+  margin-bottom: 3
+code:
+  font-size: 8.5
+  padding: [2, 5, 2, 5]
+  line-height: 1.2
+  background-color: F2F4F7
+  border-color: D8DDE3
+  border-radius: 2
+list:
+  indent: 14
+  item-spacing: 1
+description-list:
+  term-font-style: bold
+  term-font-color: 444444
+  term-spacing: 1
+  description-indent: 14
+table:
+  font-size: 8.5
+  cell-padding: [1.5, 4, 1.5, 4]
+  border-color: D8DDE3
+  head:
+    background-color: F2F4F7
+toc:
+  line-height: 1.25
+  indent: 12
+  font-size: 9
+footer:
+  font-size: 8
+  height: 28
+  # the file, and the first function that starts on the page
+  # pass:a prints a title as it is: a--b does not become a dash
+  columns: '<40% =50% >10%'
+  recto:
+    left:
+      content: 'pass:a[{chapter-title}]'
+    center:
+      content: 'pass:a[{section-title}]'
+    right:
+      content: '{page-number}'
+  verso:
+    left:
+      content: 'pass:a[{chapter-title}]'
+    center:
+      content: 'pass:a[{section-title}]'
+    right:
+      content: '{page-number}'

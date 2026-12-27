@@ -1,0 +1,91 @@
+<style>
+/* zshelldoc additions to the Asciidoctor default stylesheet (use with -a docinfo=shared -a webfonts!) */
+body, h1, h2, h3, h4, #toctitle, .title, table.tableblock > .title, #toc a { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+code, pre, .literalblock pre { font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; }
+h1, h2, h3, #toctitle { color: #1d2b36; }
+h2 { font-size: 1.25em; border-bottom: 1px solid #d8dde3; padding-bottom: .1em; margin: .6em 0 .35em; }
+h3 { font-size: 1.1em; margin: .8em 0 .3em; }
+#content .sect1 { padding-bottom: 0; }
+.sect1 + .sect1 { border-top: 0; }  /* the heading has a line */
+:not(pre):not([class^=L]) > code { font-size: .9em; background: none; padding: 0; }  /* same selector as default */
+a code { white-space: nowrap; }  /* no break at hyphens */
+:not(pre):not([class^=L]) > a > code, a > code, p a > code:hover { color: inherit; }
+.openblock p, .hdlist td.hdlist2 { max-width: 50em; }  /* about 100 characters */
+.openblock .literalblock pre { background: #f2f4f7; border: 1px solid #d8dde3; padding: .2em .5em; font-size: .9em; line-height: 1.35; }
+.openblock .literalblock, .openblock .paragraph { margin-bottom: .3em; }
+.openblock .paragraph > p { margin-bottom: 0; }
+#content p, #content td, #content li { font-size: 1rem; line-height: 1.4; }
+.hdlist td { padding: .12em 0; vertical-align: top; }
+.hdlist td.hdlist1 { width: 7.5em; color: #556; font-weight: 600; }  /* fits "Referenced by" */
+.hdlist td p, .hdlist li p { margin: 0; }
+.hdlist .olist, .hdlist .ulist, .hdlist ol, .hdlist ul { margin-top: 0; margin-bottom: 0; }
+.hdlist, .openblock, .hdlist > table { margin-bottom: .3em; }
+table.tableblock td, table.tableblock th { padding: .1em .5em; }
+table.tableblock td p { margin: 0; }
+details { margin: 0 0 .5em; }
+details > summary.title { width: max-content; margin: 0; color: #556; font-size: .9em; font-weight: 600; cursor: pointer; }
+details .content > * { margin-bottom: 0; }
+details .literalblock pre { padding: .4em .7em; font-size: .85em; line-height: 1.3; }
+details .imageblock .content { overflow: auto; max-height: 85vh; padding: .3em 0; }
+details svg { max-width: none; }
+details svg a { text-decoration: none; }
+details svg text { fill: currentColor; font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; }
+details svg .node path { stroke: #8a949e; }
+details svg .node a:hover path { stroke: currentColor; }
+details svg .edge path, details svg .edge polygon { stroke: #8a949e; }
+details svg .edge polygon { fill: #8a949e; }
+#toc.toc2 li { line-height: 1.35; }
+#toc.toc2 ul ul { font-size: .9em; }
+@media screen and (min-width: 768px) { #toc.toc2 { width: 22em; } body.toc2 { padding-left: 23em; } }
+#toc input { width: 100%; margin-bottom: .8em; padding: .35em .5em; font: inherit; font-size: .9em; color: inherit; background: transparent; border: 1px solid #8a949e; border-radius: 4px; }
+#toctitle button { display: none; }
+@media screen and (max-width: 767px) {
+  #toctitle button { display: inline; padding: .3em 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  #toctitle button::before { content: "\25BE\00A0"; }
+  #toctitle button[aria-expanded=false]::before { content: "\25B8\00A0"; }
+  #toctitle span { display: none; }
+  a code, .hdlist code { white-space: normal; overflow-wrap: anywhere; }
+  .hdlist td.hdlist1 { width: 6.5em; padding-right: .5em; }
+  #toc.closed > input, #toc.closed > ul { display: none; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+  body, table, table tr.even { background: #16191d; }
+  body, code, pre, table tr td, table thead tr th, #header > h1:first-child, #preamble > .sectionbody > [class=paragraph]:first-of-type p { color: #d5dae0; }
+  h1, h2, h3, #toctitle, #content > h1:first-child:not([class]) { color: #eef1f4; }
+  a, a:hover, a:focus { color: #7fb2f0; }
+  table.tableblock > .title { color: #e0a08f; }
+  .hdlist td.hdlist1, details > summary.title { color: #a9b4c0; }
+  .openblock .literalblock pre, details .literalblock pre, table thead, #toc.toc2 { background: #1f242a; }
+  .openblock .literalblock pre, h2, table.tableblock, th.tableblock, td.tableblock, #toc.toc, #toc.toc2, #header > h1:first-child + #toc, #header > h1:only-child, body.toc2 #header > h1:nth-last-child(2), .sect1 + .sect1 { border-color: #39424c; }
+}
+@media print {
+  #toc input { display: none; }
+  .openblock { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const toc = document.getElementById('toc'), title = document.getElementById('toctitle');
+  if (!toc || !title) return;
+  const items = [...toc.querySelectorAll('li')], input = document.createElement('input');
+  input.type = 'search';
+  input.placeholder = 'Filter functions';
+  input.setAttribute('aria-label', 'Filter functions');
+  // the text of a file item holds its functions, so a match keeps the file
+  input.addEventListener('input', () => {
+    const word = input.value.trim().toLowerCase();
+    for (const li of items) li.hidden = !li.textContent.toLowerCase().includes(word);
+  });
+  title.after(input);
+  // a narrow page starts with the contents closed
+  const button = document.createElement('button'), text = document.createElement('span');
+  const show = open => { toc.classList.toggle('closed', !open); button.setAttribute('aria-expanded', open); };
+  button.type = 'button';
+  button.textContent = text.textContent = title.textContent;
+  button.addEventListener('click', () => show(toc.classList.contains('closed')));
+  title.replaceChildren(button, text);
+  show(false);
+});
+</script>

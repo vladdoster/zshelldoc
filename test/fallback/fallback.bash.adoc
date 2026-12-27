@@ -1,0 +1,152 @@
+[[file:fallback.2e.bash]]
+= pass:c[fallback.bash]
+:table-caption!:
+
+
+This file does not parse as zsh: pass:c[fallback.bash:9: parse error near `&']. Facts that need the parser print Unknown.
+
+The fields state what zsh does with this code. Another shell can differ, for example in option scope and pipelines.
+
+ifndef::backend-manpage[]
+.Functions of pass:c[fallback.bash]
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:fallback.bash.adoc#fn:fallback.2e.bash:.body.[Script body] |pass:c[Input of the fallback test.] |1
+|xref:fallback.bash.adoc#fn:fallback.2e.bash:helper[``pass:c[helper]``] |pass:c[Says hello.] |-
+|xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``] |pass:c[Runs the cases.] |-
+|xref:fallback.bash.adoc#fn:fallback.2e.bash:other[``pass:c[other]``] | |-
+|===
+endif::[]
+
+[[fn:fallback.2e.bash:.body.]]
+== Script body
+
+[%unbreakable]
+--
+pass:c[Input of the fallback test.]
+
+[%hardbreaks]
+pass:c[# Never run: parsed only.]
+pass:c[# zsh does not parse the case arm that ends in ";;&". The golden output is in fallback/.]
+
+[horizontal]
+Arguments::
+pass:c[Unknown (the file does not parse as zsh)]
+Return::
+pass:c[Unknown (the file does not parse as zsh)]
+Options::
+pass:c[Unknown (the file does not parse as zsh)]
+Calls::
+xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``]
+None:: callers
+Source:: pass:c[fallback.bash]:1[[end:fallback.2e.bash:.body.]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/fallback.2e.bash.1.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ main
+   ├─ helper
+   └─ other
+      └─ helper
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:fallback.2e.bash:helper]]
+== pass:c[helper]
+
+[%unbreakable]
+--
+pass:c[Says hello.]
+
+[horizontal]
+Arguments::
+pass:c[Unknown (the file does not parse as zsh)]
+Return::
+pass:c[Unknown (the file does not parse as zsh)]
+Options::
+pass:c[Unknown (the file does not parse as zsh)]
+Called by::
+pass:c[fallback.bash]:
+xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``],
+xref:fallback.bash.adoc#fn:fallback.2e.bash:other[``pass:c[other]``]
+None:: calls
+Source:: pass:c[fallback.bash] (line Unknown)[[end:fallback.2e.bash:helper]]
+--
+
+[[fn:fallback.2e.bash:main]]
+== pass:c[main]
+
+[%unbreakable]
+--
+pass:c[Runs the cases.]
+
+[horizontal]
+Arguments::
+pass:c[Unknown (the file does not parse as zsh)]
+Return::
+pass:c[Unknown (the file does not parse as zsh)]
+Options::
+pass:c[Unknown (the file does not parse as zsh)]
+Calls::
+xref:fallback.bash.adoc#fn:fallback.2e.bash:helper[``pass:c[helper]``],
+xref:fallback.bash.adoc#fn:fallback.2e.bash:other[``pass:c[other]``]
+Called by::
+pass:c[fallback.bash]:
+xref:fallback.bash.adoc#fn:fallback.2e.bash:.body.[Script body]
+Source:: pass:c[fallback.bash] (line Unknown)[[end:fallback.2e.bash:main]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/fallback.2e.bash.2.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ helper
+└─ other
+   └─ helper
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:fallback.2e.bash:other]]
+== pass:c[other]
+
+[%unbreakable]
+--
+[horizontal]
+Arguments::
+pass:c[Unknown (the file does not parse as zsh)]
+Return::
+pass:c[Unknown (the file does not parse as zsh)]
+Options::
+pass:c[Unknown (the file does not parse as zsh)]
+Calls::
+xref:fallback.bash.adoc#fn:fallback.2e.bash:helper[``pass:c[helper]``]
+Called by::
+pass:c[fallback.bash]:
+xref:fallback.bash.adoc#fn:fallback.2e.bash:main[``pass:c[main]``]
+None:: header comment
+Source:: pass:c[fallback.bash] (line Unknown)[[end:fallback.2e.bash:other]]
+--
+

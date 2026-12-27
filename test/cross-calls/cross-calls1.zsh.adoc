@@ -1,39 +1,93 @@
-= cross-calls1.zsh(1)
+[[file:cross-calls1.2e.zsh]]
+= pass:c[cross-calls1.zsh]
+:table-caption!:
 
-== NAME
-cross-calls1.zsh - a shell script
 
-=== SYNOPSIS
-Documentation automatically generated with `zshelldoc'
+ifndef::backend-manpage[]
+.Functions of pass:c[cross-calls1.zsh] in source order
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:.body.[Script body] | |1
+|xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:myfun1[``pass:c[myfun1]``] | |1
+|xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:myfun2[``pass:c[myfun2]``] | |5
+|xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:mock[``pass:c[mock]``] | |9
+|xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:uname[``pass:c[uname]``] |Defined inside ``pass:c[mock]`` |10
+|===
+endif::[]
 
-=== FUNCTIONS
+[[fn:cross-calls1.2e.zsh:.body.]]
+== Script body
 
- myfun1
- myfun2
+[%unbreakable]
+--
+[horizontal]
+Return::
+pass:c[stdout: yes, via ]``pass:c[myfun1]``pass:c[, ]``pass:c[myfun3]``
+Calls::
+xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:myfun1[``pass:c[myfun1]``],
+xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:myfun3[``pass:c[myfun3]``] (pass:c[cross-calls2.zsh])
+None:: arguments, explicit status, options, callers
+Source:: pass:c[cross-calls1.zsh]:1[[end:cross-calls1.2e.zsh:.body.]]
+--
 
-=== DETAILS
+[[fn:cross-calls1.2e.zsh:myfun1]]
+== pass:c[myfun1]
 
-==== Script Body
+[%unbreakable]
+--
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Called by::
+pass:c[cross-calls1.zsh]:
+xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:.body.[Script body]
+None:: header comment, arguments, explicit status, options, calls
+Source:: pass:c[cross-calls1.zsh]:1[[end:cross-calls1.2e.zsh:myfun1]]
+--
 
-Has 4 line(s). Calls functions:
+[[fn:cross-calls1.2e.zsh:myfun2]]
+== pass:c[myfun2]
 
- Script-Body
- |-- cross-calls2.zsh/myfun3
- `-- myfun1
+[%unbreakable]
+--
+[horizontal]
+Return::
+pass:c[stdout: yes]
+Called by::
+pass:c[cross-calls2.zsh]:
+xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:.body.[Script body]
+None:: header comment, arguments, explicit status, options, calls
+Source:: pass:c[cross-calls1.zsh]:5[[end:cross-calls1.2e.zsh:myfun2]]
+--
 
-==== myfun1
+[[fn:cross-calls1.2e.zsh:mock]]
+== pass:c[mock]
 
-Has 1 line(s). Doesn't call other functions.
+[%unbreakable]
+--
+[horizontal]
+Calls::
+xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:uname[``pass:c[uname]``]
+Called by::
+pass:c[cross-calls2.zsh]:
+xref:cross-calls2.zsh.adoc#fn:cross-calls2.2e.zsh:uses-command[``pass:c[uses-command]``]
+None:: header comment, arguments, explicit status, options
+Source:: pass:c[cross-calls1.zsh]:9[[end:cross-calls1.2e.zsh:mock]]
+--
 
-Called by:
+[[fn:cross-calls1.2e.zsh:uname]]
+== pass:c[uname]
 
- Script-Body
+[%unbreakable]
+--
+Defined inside ``pass:c[mock]``
 
-==== myfun2
-
-Has 1 line(s). Doesn't call other functions.
-
-Called by:
-
- cross-calls2.zsh/Script-Body
+[horizontal]
+Called by::
+pass:c[cross-calls1.zsh]:
+xref:cross-calls1.zsh.adoc#fn:cross-calls1.2e.zsh:mock[``pass:c[mock]``]
+None:: arguments, explicit status, options, calls
+Source:: pass:c[cross-calls1.zsh]:10[[end:cross-calls1.2e.zsh:uname]]
+--
 
